@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Zotero Radar — Configurações</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <header>
+    <img src="../../icons/radar.svg" alt="" width="40" height="40" />
+    <div>
+      <h1>Zotero Radar</h1>
+      <p>Detecta novos artigos semelhantes aos da sua biblioteca Zotero, via OpenAlex.</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Conexão com o Zotero</h2>
+      <label>
+        <span>ID de usuário do Zotero *</span>
+        <input id="userId" type="text" placeholder="ex.: 1234567" />
+        <small>Aparece em <code>zotero.org/settings/keys</code> ("Your userID for use in API calls").</small>
+      </label>
+      <label>
+        <span>Chave de API do Zotero *</span>
+        <input id="apiKey" type="password" placeholder="chave com permissão de leitura da biblioteca" />
+        <small>Crie em <a href="https://www.zotero.org/settings/keys/new" target="_blank">zotero.org/settings/keys/new</a> — marque "Allow library access: Read only".</small>
+      </label>
+      <label>
+        <span>ID de coleção (opcional)</span>
+        <input id="collectionId" type="text" placeholder="vazio = biblioteca inteira" />
+        <small>Para acompanhar só uma coleção. O ID aparece na URL da coleção em zotero.org.</small>
+      </label>
+    </section>
+
+    <section>
+      <h2>Verificação</h2>
+      <label>
+        <span>Seeds por verificação (10–50)</span>
+        <input id="maxSeeds" type="number" min="10" max="50" step="1" />
+        <small>Quantos artigos da sua biblioteca são usados como base das recomendações.</small>
+      </label>
+      <label>
+        <span>Janela de publicação (dias, 7–60)</span>
+        <input id="daysWindow" type="number" min="7" max="60" step="1" />
+        <small>Idade máxima dos artigos novos na primeira verificação.</small>
+      </label>
+      <label>
+        <span>Pontuação mínima (0–50)</span>
+        <input id="minScore" type="number" min="0" max="50" step="1" />
+        <small>Candidatos com pontuação abaixo disso são descartados. Aumente se houver muito ruído.</small>
+      </label>
+      <label>
+        <span>E-mail (opcional)</span>
+        <input id="email" type="email" placeholder="voce@universidade.br" />
+        <small>Usado apenas pela OpenAlex (polite pool, cota melhor). Não é enviado a mais ninguém.</small>
+      </label>
+    </section>
+
+    <div class="actions">
+      <button id="save" class="primary">Salvar</button>
+      <button id="test">Testar conexão</button>
+      <button id="check-now">Verificar agora</button>
+      <span id="status" role="status"></span>
+    </div>
+  </main>
+
+  <script src="../lib/compat.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

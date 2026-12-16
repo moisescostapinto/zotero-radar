@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Zotero Radar — Artigos novos</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <header>
+    <img src="../../icons/radar.svg" alt="" width="28" height="28" />
+    <div class="head-text">
+      <h1>Zotero Radar</h1>
+      <p id="subtitle">Carregando…</p>
+    </div>
+    <div class="head-actions">
+      <button id="check-now" class="primary">Verificar agora</button>
+      <button id="mark-all">Marcar todos como lidos</button>
+      <button id="open-settings" class="ghost" title="Configurações">⚙ Configurações</button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Filtrar por título, autor, veículo…" />
+    <label class="check"><input id="only-unread" type="checkbox" checked /> Só não lidos</label>
+    <label>
+      Ordenar
+      <select id="sort">
+        <option value="score">Pontuação</option>
+        <option value="date">Data de publicação</option>
+        <option value="added">Detectado em</option>
+      </select>
+    </label>
+    <span id="count" class="count"></span>
+  </div>
+
+  <div id="error" class="error" hidden></div>
+
+  <main><ul id="list"></ul></main>
+
+  <script src="../lib/compat.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

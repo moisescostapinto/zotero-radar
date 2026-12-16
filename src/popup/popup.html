@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="../../icons/radar.svg" alt="" width="22" height="22" />
+    <strong>Zotero Radar</strong>
+    <button id="settings" class="ghost" title="Configurações">⚙</button>
+  </header>
+
+  <div id="not-configured" class="empty" hidden>
+    <p>Configure sua conta Zotero para começar.</p>
+    <button id="open-options" class="primary">Abrir configurações</button>
+  </div>
+
+  <div id="content" hidden>
+    <div class="summary" id="summary">Carregando…</div>
+    <div class="error" id="error" hidden></div>
+    <ul id="list"></ul>
+    <div class="footer">
+      <button id="check-now" class="primary">Verificar agora</button>
+      <button id="open-panel">Painel completo</button>
+    </div>
+  </div>
+
+  <script src="../lib/compat.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
